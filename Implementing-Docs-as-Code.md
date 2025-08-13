@@ -37,7 +37,7 @@ flowchart LR
 Two approaches were considered:
 
 **Option 1 – Direct HTML generation with DITA-OT**  
-- Use DITA-OT’s built-in arguments instead of custom plugins.  
+- Use DITA-OT’s built-in arguments instead of custom plugins. For example, `args.hdf`, `args.hdr`, `args.ftr`, and `args.css`. 
 - Apply custom CSS, metadata, and structural adjustments through configuration parameters.  
 - Reduced complexity compared to maintaining custom publishing plugins.
 
@@ -101,7 +101,7 @@ pandoc --from=markdown --to=rst --output=output.rst input.md
 
 ## References
 
-* [[DITA Open Toolkit Parameters](https://www.dita-ot.org/dev/parameters/parameters-html5#html5)
-* [[Pandoc](https://pandoc.org/)](https://pandoc.org/)
-* [[Sphinx Documentation](https://www.sphinx-doc.org/)
+* [DITA Open Toolkit Parameters](https://www.dita-ot.org/dev/parameters/parameters-html5#html5)
+* [Pandoc](https://pandoc.org/)
+* [Sphinx Documentation](https://www.sphinx-doc.org/)
 
