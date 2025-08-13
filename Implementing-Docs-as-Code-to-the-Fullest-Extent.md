@@ -2,8 +2,8 @@
 
 ## Background
 
-Our documentation system previously relied on a **commercial XML source control and authoring suite**.  
-The workflow included XML-based authoring in a desktop editor and publishing HTML/PDF outputs using a dedicated publishing pipeline.
+Our documentation system previously relied on a **commercial XML source control, authoring, and publishing suites**.  
+The workflow included XML-based authoring in an editor and publishing HTML/PDF outputs using a dedicated publishing pipelines.
 
 While the system was robust and feature-rich, it introduced limitations:
 
@@ -15,7 +15,24 @@ To address these issues, a new **Docs as Code** strategy was designed, leveragin
 
 ## Strategy Overview
 
-The goal was to unify tools, reduce dependencies, and bring full control of the documentation workflow in-house.
+The goal was to unify tools, reduce dependencies, and bring full control of the documentation workflow in-house utilizing the same principles, tools, and workflows as software code.
+
+## Example Workflow Diagram
+
+```mermaid
+---
+config:
+  layout: elk
+  theme: base
+---
+flowchart LR
+    A(["XML Source Files in Git"]) -- "DITA-OT Markdown Export" --> B["Markdown Files"]
+    B -- Pandoc --> C["RST Index Files"]
+    C -- Sphinx Build --> D["Custom HTML/CSS Theme"]
+    C2(["Docs metadata in JSON"]) -- "script to inject meta to HTMLs" --> D
+    D -- Deploy --> E["Object Storage Bucket"]
+    E -- CDN Distribution --> F["End Users"]
+```
 
 Two approaches were considered:
 
@@ -49,9 +66,14 @@ pandoc --from=markdown --to=rst --output=output.rst input.md
 * Customized the Sphinx theme to match production site styling.
 * Applied CSS and HTML overrides to minimize visible changes.
 
-### 4. Cloud Hosting & Delivery
+### 4. Inject metadata to HTMLs
+* Guides metadata is saved in a JSON file which includes details of creation date, modified data, author name, versions, document template, and other crucial details.
+* Use script to inject the metadata to each HTML.
+
+### 5. Cloud Hosting & Delivery
 
 * Published HTML pages to an object storage bucket.
+* Configured WAF.
 * Distributed via CDN for high availability and low latency.
 * Updated DNS to switch production domains to the new pipeline.
 
@@ -60,7 +82,7 @@ pandoc --from=markdown --to=rst --output=output.rst input.md
 * **Full control of tooling** – No vendor lock-in.
 * **Version-controlled content** – Transparent history and collaboration in Git.
 * **Reduced complexity** – No custom publishing plugins.
-* **Future extensibility** – Easy to add validations, linters, AI-assisted authoring.
+* **Future extensibility** – Easy to add validations, linters, AI-assisted authoring and many more.
 
 ## Learning
 
@@ -70,16 +92,6 @@ pandoc --from=markdown --to=rst --output=output.rst input.md
 * Move the source and scripts to git for testing instead of local. It will help with collaboration and wider testing scenarios.
 * Document your scripts and pipelines for clarity and quick onboarding.
 
-## Example Workflow Diagram
-
-```mermaid
-flowchart LR
-    A[XML Source Files in Git] -->|DITA-OT Markdown Export| B[Markdown Files]
-    B -->|Pandoc| C[RST Index Files]
-    C -->|Sphinx Build| D[Custom HTML/CSS Theme]
-    D -->|Deploy| E[Object Storage Bucket]
-    E -->|CDN Distribution| F[End Users]
-```
 
 ## What’s Next
 
